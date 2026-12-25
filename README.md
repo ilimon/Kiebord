@@ -1,160 +1,298 @@
+<div align="center">
+
+<img src="/store/feature-graphic.png" alt="NBoard Plus" width="100%" />
+
 # NBoard Plus
-**A community fork of Kiebord (Borno Community Edition).**
 
-> See [FORK.md](FORK.md) for fork-specific changes, attribution chain, and backport candidates.
-<p align="center">
-<img width="128" height="128" alt="NBoard Plus" src="docs/brand/mark.svg" />
-</p>
+**A Bangla-first, privacy-respecting Android keyboard.**  
+*Open source. No telemetry. Built for daily use.*
 
+[![CI](https://github.com/ilimon/NBoard/actions/workflows/ci.yml/badge.svg)](https://github.com/ilimon/NBoard/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ilimon/NBoard?color=0E8A6E)](https://github.com/ilimon/NBoard/releases/latest)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-0E8A6E.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Rust](https://img.shields.io/badge/Core-Rust%20borno--engine-orange?logo=rust&logoColor=white)](native/borno-engine)
 
-<table>
-  <tr>
-<td><img width="512" alt="borno-phonetic" src="https://github.com/user-attachments/assets/35c84108-40bb-4f04-99e7-04c9f9d58019" /></td>
-<td><img width="512" alt="national" src="https://github.com/user-attachments/assets/ce2f1910-4eb1-4d67-8f2b-b00b0153ae72" /></td>
-  </tr>
-</table>
+**[Download APK](https://github.com/ilimon/NBoard/releases/latest)** · **[Report an Issue](https://github.com/ilimon/NBoard/issues)** · **[Changelog](CHANGELOG.md)** · **[Fork Notes](FORK.md)**
 
-[![CI Build](https://github.com/ilimon/NBoard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ilimon/NBoard/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/ilimon/NBoard?include_prereleases&label=Latest%20Release)](https://github.com/ilimon/NBoard/releases)
-[![Android](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024%2B)-blue)](https://developer.android.com)
-[![Rust](https://img.shields.io/badge/Engine-Rust%20NDK-orange)](https://www.rust-lang.org)
-[![Kotlin](https://img.shields.io/badge/UI-Jetpack%20Compose-purple)](https://developer.android.com/jetpack/compose)
-[![License](https://img.shields.io/badge/License-GPL%203.0-green.svg)](https://www.gnu.org/licenses/gpl-3.0)
-
-Enjoying NBoard Plus? [Star on GitHub ⭐](https://github.com/ilimon/NBoard)
+</div>
 
 ---
 
-A free, open-source input method editor (IME) for Android built with Jetpack Compose and a native Rust engine.
+## About NBoard Plus
+
+**NBoard Plus** (`io.github.ilimon.nboard`) is a community fork of **[KieBoard+](https://github.com/Aapan19/Kiebord)** by **Aapan19**, which itself is a modernized fork of the original **[Kiebord](https://github.com/JayedAhsan/Kiebord)** by **Jayed Ahsan Saad (Codepotro)**.
+
+It preserves the Bangla-first typing engine, the Rust `borno-engine` core, and the Jetpack Compose UI while focusing on:
+
+- **Quiet privacy** — no analytics, no telemetry, no network calls without explicit opt-in.
+- **Unified NBoard Plus branding** — cohesive adaptive icons, themes, About screen, and in-app visual identity.
+- **Verifiable releases** — signed APKs (v1 + v2), published SHA-256 fingerprint, and CI-tested builds.
+- **Active maintenance** — clear upstream sync policy, public issues, and transparent fork notes.
 
 ---
-## What NBoard Plus adds
 
-NBoard Plus keeps the features of the original Kiebord and adds:
+## Fork Lineage & Credit
 
-* **স্বাধীন (Swadhin):** a smart Bengali phonetic layout with its own word list and suggestion ranking.
-* **Translator:** on-device (ML Kit, Bergamot) and online engines, using your own API keys.
-* **Multilingual Typing** for স্বাধীন, বর্ণ ফোনেটিক and অভ্র.
-* **Learned-word backup and restore.**
-* **Clipboard:** recent screenshots, pinning, a history on/off switch, and no saving of clips marked sensitive.
-* **Emoji:** size setting and last-used emoji while the symbols keyboard is open.
+NBoard Plus would not exist without the foundational work of both upstream projects and their authors.
 
-It installs as a separate app (`io.github.ilimon.nboard`), so it can sit beside the original.
+| Stage | Project | Author | Repository |
+| :--- | :--- | :--- | :--- |
+| **Original** | Kiebord / BornoTSF | Jayed Ahsan Saad (Codepotro) | [JayedAhsan/Kiebord](https://github.com/JayedAhsan/Kiebord) |
+| **Parent Fork** | KieBoard+ | Aapan19 | [Aapan19/Kiebord](https://github.com/Aapan19/Kiebord) |
+| **Current Fork** | **NBoard Plus** | ilimon | [ilimon/NBoard](https://github.com/ilimon/NBoard) |
 
-**Download:** [Releases](https://github.com/ilimon/NBoard/releases). Most phones need the `arm64-v8a` Full APK. Medium has no ML Kit, Lite is online translation only, and older 32-bit phones use the `armeabi-v7a` Full APK.
+> **Full credit** goes to **Jayed Ahsan Saad** for the original Bangla transliteration engine, BornoTSF/Kiebord architecture, and dictionaries, and to **Aapan19** for the Kotlin + Jetpack Compose redesign, Rust `borno-engine` integration, and KieBoard+ foundation.
 
-Some features listed here may be newer than the latest release.
-
----
-## Overview
-
-NBoard Plus is a privacy-hardened fork of Kiebord, an open-source input
-method editor for Android. Built with Jetpack Compose and a pure Rust
-core (`borno-engine`), with cursor-aware suggestions, clipboard
-sensitive-data detection, and emoji fuzzy search.
+See [`FORK.md`](FORK.md) for the complete fork history, backport candidates, and upstream sync policy.
 
 ---
 
 ## Features
 
-NBoard Plus comes with the essential features you need for everyday typing, without bloat or complicated configuration menus. Additional capabilities will be implemented gradually.
+### Typing & Language
+- **Bangla first** — Borno Phonetic, Avro Phonetic, Borno Easy, National (BSTI), Probhat, Khipro, Unijoy, Swadhin
+- **English** — QWERTY, Borno Math
+- **Arabic** — with dedicated Harakat / diacritics row
+- **Turkish** — Türkçe (Q), Türkçe (Compact), Türkçe (F)
+- **Gesture typing** across supported layouts
+- **Next-word predictions** on-device
+- **Spacebar & backspace cursor gestures**
+- **Cursor-aware suggestions** and auto-capitalization
+- **Shift-hold consistency** during gesture typing
 
-### Supported Layouts
+### Privacy & Trust
+- No telemetry, no analytics, no tracking SDKs
+- Clipboard sensitive-data detection (OTPs, Luhn-valid card numbers, password-like tokens)
+- Optional on-device translation — disabled by default, requires explicit opt-in
+- Signed releases with published certificate fingerprint
+- Reproducible CI verification (`ci.yml` + `release.yml`)
 
-| Language | Layouts |
-|---|---|
-| Bangla | স্বাধীন (Swadhin), Borno Phonetic, Avro Phonetic, Borno Easy, National (BSTI), Probhat, Khipro, Unijoy *(Extension)* |
-| English | QWERTY, Borno Math |
-| Arabic | Arabic (with dedicated Harakat / diacritics row) |
-| Turkish *(Extension)* | Türkçe (Q), Türkçe (Compact), Türkçe (F) |
+### Customization
+- Quick-action long-press toggles and per-key remapping (e.g., `Z → Undo`)
+- Number-row-aware symbols pages
+- Emoji panel with fuzzy search and category filters
+- JSON theme engine with import/export and collision-safe IDs
+- Dynamic JSON layouts and `.bornolang` language packs
 
-*Additional languages, layouts, and dictionaries can be installed as `.bornolang` packs via **Settings > Language Extensions** (available through the in-app catalog or sideloaded from device storage). Custom layouts can also be added by placing JSON layout files in `assets/layouts/`.*
-
-### Input & Editing
-* **Gesture Typing**: Swipe-to-type support across supported layouts.
-* **Next-Word Predictions**: On-device candidate completions and next-word suggestions.
-* **Spacebar & Backspace Gestures**: Slide across the spacebar to navigate the cursor; slide left from the backspace key to quickly erase words.
-* **Clipboard Manager**: History of copied text with pin/unpin support.
-* **Text Editing Panel**: Dedicated directional arrows, text selection handles, copy, cut, paste, undo, and redo.
-* **Emoji Picker**: Built-in emoji panel with fuzzy search and category filter.
-* **Voice Typing**: Direct speech-to-text input via the system voice recognizer.
-* **One-Handed Mode & Resizing**: Toggleable left/right one-handed modes and adjustable keyboard height.
-* **Haptic Feedback**: Keypress vibration support.
-* **Themes**: Themes curated from Borno Keyboard.
-* **Straightforward Settings**: Clean, uncluttered preference screens without confusing toggles.
-
----
-
-## Project Structure
-
-```
-nboard/
-├── app/                  # Application entry point, onboarding, and settings UI
-├── core/
-│   ├── common/           # Shared models (KeyDef, KeyType, etc.)
-│   ├── data/             # Preferences datastore and layout repositories
-│   └── theme/            # Theme models and theme parser
-├── feature/
-│   ├── ime/              # InputMethodService implementation, Compose canvas, and JNI bindings
-│   └── themedesigner/    # Theme editor UI
-├── native/
-│   └── borno-engine/     # Rust native library (spatial model, trie dictionaries, BornoTSF)
-└── docs/                 # Layout and theme development specifications
-```
+### Reliability
+- Unified NBoard Plus theme and icon scaling across toolbars
+- Immediate theme re-application on keyboard show
+- Defensive resource loading (adaptive icon + vector fallback)
+- Signed APK compatibility across file managers and installers (v1 + v2 signatures)
 
 ---
 
-## Building from Source
+## Download & Verification
 
-### Prerequisites
-* Android Studio Ladybug / Meerkat or Android SDK command-line tools
-* JDK 17 or 21
-* Android SDK Platform 35
-* Android NDK `26.2.11394342`
-* Rust 1.75+ with `cargo-ndk` (only required if modifying native Rust sources)
+Download the latest signed build from the **[Releases page](https://github.com/ilimon/NBoard/releases/latest)**.
 
-### Build Commands
+Current release assets typically include:
+- `app-arm64-v8a-release.apk` — modern 64-bit devices (recommended)
+- `app-armeabi-v7a-release.apk` — older 32-bit devices
 
-Clone the repository:
+> **Important:** Release APKs now include **both v1 (JAR) and v2 (APK Signing Block) signatures**.  
+> Some file managers and installers only inspect v1 (`META-INF/`) signatures; the dual-signing fix ensures they report verified correctly.
+
+### Verify the signing certificate
+
+```bash
+apksigner verify --print-certs app-arm64-v8a-release.apk
+```
+
+Expected certificate details:
+
+```text
+Certificate DN: CN=NBoard Plus, OU=Personal, O=ilimon, C=BD
+Key alias:      nboard
+SHA-256 digest: 943183761fa70df79c6700a8626af7622c20637ce0926fc4fa61b7cc26cd4cbe
+```
+
+Colon-formatted fingerprint:
+
+```text
+94:31:83:76:1F:A7:0D:F7:9C:67:00:A8:62:6A:F7:62:2C:20:63:7C:E0:92:6F:C4:FA:61:B7:CC:26:CD:4C:BE
+```
+
+> If a downloaded APK shows a different certificate, do **not** install it — report it via [Issues](https://github.com/ilimon/NBoard/issues).
+
+---
+
+## APK Size & Build Variants
+
+The current **full release** is roughly **25–27 MB** because it bundles the full native `borno-engine` payload, Compose UI, optional translation hooks, and multi-ABI/native assets in one artifact. By comparison:
+
+- Upstream **Kiebord v0.3.7** is ~**9.12 MB** (single/lean baseline build).
+- Upstream **KieBoard+ v1.0.4** ships **full (~33 MB)** and **lite (~9.33 MB)** variants.
+
+### Why NBoard Plus is currently heavier than the lite target
+1. **Multiple native ABIs / universal packaging** — bundling `arm64-v8a` and `armeabi-v7a` (and/or x86_64) increases APK size.
+2. **Optional translation / ML components** — ML Kit / Bergamot model hooks add weight if included in the full build.
+3. **Resource shrinking previously disabled** — disabled in the v1.0.3 icon crash hotfix to prevent stripping adaptive/vector resources. It can be re-enabled safely with explicit keep rules.
+4. **R8 / minification** — verify `isMinifyEnabled = true` for release builds.
+
+### Target direction for lite builds
+- **ABI splits** — publish per-ABI APKs (`arm64-v8a` primary, `armeabi-v7a` legacy).
+- **Lite vs Full flavors** — exclude optional translation/ML models from `lite`.
+- **Resource shrinking + keep rules** — re-enable with `res/raw/keep.xml` for adaptive icon/vector drawables and JNI-referenced classes.
+- **Native stripping** — ensure Rust `--release` builds strip symbols (`strip = "symbols"`).
+
+Goal: bring the primary `arm64-v8a` lite build down to the **~9–10 MB** range while keeping the full build available for users who want optional translation packs.
+
+---
+
+## Build from Source
+
+### Requirements
+- Android SDK Platform **35+** (project currently targets SDK 36; build-tools resolved dynamically in CI)
+- JDK **17** (or 21)
+- Android NDK **`26.2.11394342`**
+- Rust **1.75+**
+- `cargo-ndk` (only when modifying or cross-compiling the Rust engine)
+
+### Clone & build debug
+
 ```bash
 git clone https://github.com/ilimon/NBoard.git
 cd NBoard
-```
-
-Build the debug APK:
-```bash
+chmod +x gradlew
 ./gradlew assembleDebug
 ```
 
-Build the release APK:
+### Run unit tests (Kotlin)
+
 ```bash
-./gradlew assembleRelease
+./gradlew testDebugUnitTest
 ```
 
-Build the release Android App Bundle (for Google Play):
+### Run Rust engine tests
+
 ```bash
-./gradlew bundleRelease
+cargo test --manifest-path native/borno-engine/Cargo.toml
 ```
 
-Binary dictionary assets (`.dict`) are tracked in the repository. To compile the native Rust engine (`borno-engine`) into `libborno_engine.so`:
+### Cross-compile Rust engine for Android
 
 ```bash
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+cargo install cargo-ndk
+
 cd native/borno-engine
-cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../../feature/ime/src/main/jniLibs build --release
+cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
+  -o ../../feature/ime/src/main/jniLibs build --release
+```
+
+### Release signing (local)
+
+Release builds read signing values from environment variables:
+
+```text
+KEYSTORE_FILE      Path to .jks/.p12 keystore
+KEYSTORE_PASSWORD  Keystore password
+KEY_ALIAS          Key alias (expected: nboard)
+KEY_PASSWORD       Key password
+```
+
+If variables are absent, **CI release builds fail loudly** instead of silently producing an unsigned/debug APK.
+
+---
+
+## Repository Structure
+
+```text
+NBoard/
+├── app/                      # Application entry, onboarding, settings UI, launcher resources
+│   └── src/main/res/         # Adaptive icons, mipmaps, app-level drawables
+├── core/
+│   ├── common/               # Shared models (KeyDef, KeyType, input models)
+│   ├── data/                 # Preferences datastore, layout repositories, packs
+│   └── theme/                # Theme models, parser, import/export
+├── feature/
+│   └── ime/                  # InputMethodService, Compose keyboard canvas, JNI bindings
+│       └── src/main/res/     # IME strings, subtype icons, drawables
+├── native/
+│   └── borno-engine/         # Rust core: spatial model, trie dictionaries, transliteration
+├── docs/
+│   └── brand/                # Brand SVGs, palette, brand sheet, README hero assets
+├── store/                    # 512 icon, feature graphic, release banner
+├── .github/workflows/
+│   ├── ci.yml                # Kotlin + Rust tests on push/PR
+│   ├── debug-apk.yml         # Debug APK artifact build
+│   └── release.yml           # Signed release build on v* tags (v1 + v2 signing enforced)
+├── CHANGELOG.md
+├── FORK.md
+├── CLAUDE.md
+└── README.md
 ```
 
 ---
 
-## Organization & Maintainer
+## Release & Signing Policy
 
-* **Organization**: Codepotro
-* **Lead Maintainer**: Jayed Ahsan Saad ([@JayedAhsan](https://github.com/JayedAhsan))
-* **NBoard Plus Maintainer**: ilimon ([@ilimon](https://github.com/ilimon))
+- **CI** (`ci.yml`) runs Kotlin unit tests and Rust tests on every push/PR.
+- **Release** (`release.yml`) triggers on `v*` tags:
+  - Decodes `KEYSTORE_B64` into a temporary keystore.
+  - Fails if any signing secret is missing (no silent fallback).
+  - Builds release APK with **v1 + v2 signing enabled**.
+  - Verifies certificate subject and SHA-256 fingerprint before publishing.
+  - Uploads signed APK(s) and creates the GitHub Release.
+- Upstream CLA workflow is disabled (`.github/workflows/cla.yml.disabled`); contributions are governed by GPL-3.0.
 
 ---
 
-## License
+## Privacy & Permissions
 
-This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the `LICENSE` file for the full license text.
+NBoard Plus is designed to work without an account and without phoning home.
 
-GPL-3.0 governs contributions to this fork. No CLA is required.
+- **No telemetry or analytics** of any kind.
+- **Clipboard protection** — clips matching sensitive patterns (OTP-style digits, Luhn-valid card numbers, password-like tokens) are not suggested or stored.
+- **Per-app privacy** — sensitive-app profiles prevent learning/clipboard capture when typing in protected packages.
+- **Translation** — on-device or online translation is **opt-in only**; no text leaves the device unless explicitly enabled.
+- **Build verification** — every release can be checked against the published signing fingerprint.
+
+---
+
+## Upstream Sync
+
+NBoard Plus tracks:
+
+- **Parent fork:** [Aapan19/Kiebord](https://github.com/Aapan19/Kiebord) (KieBoard+)
+- **Root upstream:** [JayedAhsan/Kiebord](https://github.com/JayedAhsan/Kiebord) (Kiebord)
+
+The sync cadence, manual rebase steps, and backport candidates are documented in [`FORK.md`](FORK.md). A scheduled workflow checks for new upstream commits and opens a tracking issue when changes arrive.
+
+---
+
+## Contributing
+
+Contributions are welcome.
+
+- **License:** GPL-3.0 governs all contributions to this fork. **No CLA is required.**
+- **Before opening a PR:**
+  1. Keep diffs minimal and scoped; one logical change per commit.
+  2. Run `./gradlew testDebugUnitTest` and `cargo test --manifest-path native/borno-engine/Cargo.toml`.
+  3. Ensure CI is green.
+  4. Do not add telemetry, network calls without explicit opt-in, or new permissions.
+- **Bug reports:** open an [Issue](https://github.com/ilimon/NBoard/issues) with device model, Android version, NBoard Plus version, and reproduction steps.
+
+---
+
+## License & Attribution
+
+NBoard Plus is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+- Original project **Kiebord / BornoTSF** — © **Jayed Ahsan Saad (Codepotro)** — [JayedAhsan/Kiebord](https://github.com/JayedAhsan/Kiebord)
+- Parent fork **KieBoard+** — © **Aapan19** — [Aapan19/Kiebord](https://github.com/Aapan19/Kiebord)
+- Current fork **NBoard Plus** — © **ilimon** — [ilimon/NBoard](https://github.com/ilimon/NBoard)
+
+All upstream copyright notices, GPL headers, and attribution notices are preserved. See [`LICENSE`](LICENSE) and [`FORK.md`](FORK.md).
+
+---
+
+<div align="center">
+
+**Enjoying NBoard Plus?** ⭐ **[Star on GitHub](https://github.com/ilimon/NBoard)**
+
+<sub>Built with Kotlin, Jetpack Compose, and Rust. Bangla-first. Open source. No telemetry.</sub>
+
+</div>
