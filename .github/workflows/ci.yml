@@ -12,8 +12,12 @@ permissions:
 
 jobs:
   kotlin:
-    name: Kotlin unit tests
+    name: Kotlin unit tests (${{ matrix.edition }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [full, lite]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -40,7 +44,7 @@ jobs:
       - name: Run Kotlin unit tests
         env:
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m"
-        run: ./gradlew testDebugUnitTest --no-daemon
+        run: ./gradlew -Pedition=${{ matrix.edition }} testDebugUnitTest --no-daemon
 
   rust:
     name: Rust tests
