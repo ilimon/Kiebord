@@ -11,7 +11,8 @@ See FORK.md for full attribution chain.
 **Repo:** `ilimon/NBoard` (renamed from `ilimon/Kiebord`).
 De-brand sweep completed: promo removed, URLs repointed, CLA workflow
 disabled (`cla.yml.disabled`). Star CTA in AboutScreen + README.
-Release pending after user review — no tag pushed yet.
+v1.5.0 release preparation: publish Full and Lite APKs; Medium remains a
+development edition.
 
 ## Branding assets
 - **Source SVGs & brand docs:** `docs/brand/` (mark.svg, wordmark.svg,
@@ -48,8 +49,8 @@ Release pending after user review — no tag pushed yet.
   workflow_dispatch. Two jobs: `kotlin` (./gradlew testDebugUnitTest) and
   `rust` (cargo test). Both must pass.
 - **Release** (`.github/workflows/release.yml`): Triggered on `v*` tags or
-  workflow_dispatch. Decodes KEYSTORE_B64 secret, builds signed APK,
-  verifies with apksigner, creates GitHub Release.
+  workflow_dispatch. Builds Full and Lite signed APKs for supported ABIs,
+  verifies each with apksigner, and attaches them to the GitHub Release.
 
 ## Code map
 - Input path: `feature/ime/src/main/java/com/codepotro/borno/feature/ime/KiebordService.kt`
@@ -75,7 +76,8 @@ Release pending after user review — no tag pushed yet.
    - `KEYSTORE_PASSWORD` = keystore password
    - `KEY_ALIAS` = `nboard`
    - `KEY_PASSWORD` = key password (same as keystore password)
-2. Push tag: `git tag v1.0.4 && git push origin v1.0.1`
+2. Push the release tag after the corresponding changes are merged:
+   `git tag v1.5.0 && git push origin v1.5.0`
 3. Release workflow runs automatically, builds signed APK, verifies
    signature, creates GitHub Release.
 4. Verify: `apksigner verify --print-certs` on the APK should show
@@ -102,9 +104,9 @@ Release pending after user review — no tag pushed yet.
 - Shift-hold during gesture typing (casing applied, needs device verification)
 - Quick-action customization (wired, settings screen not connected to nav)
 
-## Lightweight Polish (feature/lightweight-polish branch)
+## Lightweight Polish (merged in PR #10)
 - **ShortcutRegistry**: `feature/ime/.../action/ShortcutRegistry.kt` — maps action tokens to TextAction
 - **SpacebarFont**: `feature/ime/.../ui/SpacebarFont.kt` — Hadi font for Bengali labels, default for Latin
 - **NBoard Exclusive themes**: `core/theme/src/main/assets/themes/nboard_exclusive_themes.json` — 4 built-in themes
 - **ThemeCategory.NBOARD_EXCLUSIVE**: New category, section between Originals and Custom Themes
-- Draft PR: https://github.com/ilimon/NBoard/pull/10 (NOT merged)
+- PR: https://github.com/ilimon/NBoard/pull/10 (merged)

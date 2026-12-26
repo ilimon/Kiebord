@@ -5,6 +5,17 @@ All notable changes to NBoard Plus are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] — 2026-12-26
+
+### Added
+- Full and Lite signed release APKs, each split by supported device ABI
+- NBoard Exclusive themes and theme category
+- Shortcut registry and Bengali-aware spacebar typography
+
+### Changed
+- Full edition includes ML Kit and Bergamot translation; Lite omits both
+- Release and CI workflows build and verify both published editions
+
 ## [1.0.4] — 2026-12-25
 
 ### Fixed

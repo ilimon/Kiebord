@@ -58,7 +58,7 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
-      - name: Build Release APK
+      - name: Build and verify Full and Lite APKs
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -68,34 +68,50 @@ jobs:
           for v in KEYSTORE_FILE KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             [ -z "${!v}" ] && { echo "::error::$v is empty"; exit 1; }
           done
-          ./gradlew assembleRelease --no-daemon
-
-      - name: Verify APK signature
-        run: |
-          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
-          echo "Verifying: $APK"
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          echo "Using apksigner: $APKSIGNER"
-          OUTPUT=$($APKSIGNER verify --print-certs "$APK")
-          echo "$OUTPUT"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::Could not find apksigner"
+            exit 1
+          fi
           EXPECTED_FPR="943183761fa70df79c6700a8626af7622c20637ce0926fc4fa61b7cc26cd4cbe"
-          if ! echo "$OUTPUT" | grep -qi "$EXPECTED_FPR"; then
-            echo "::error::APK fingerprint mismatch. Expected: $EXPECTED_FPR"
-            echo "::error::Actual output: $OUTPUT"
-            exit 1
-          fi
-          if ! echo "$OUTPUT" | grep -q "CN=NBoard Plus"; then
-            echo "::error::APK certificate subject mismatch. Expected CN=NBoard Plus"
-            echo "::error::Actual output: $OUTPUT"
-            exit 1
-          fi
-          echo "Fingerprint and subject verified: $EXPECTED_FPR / CN=NBoard Plus"
+          ARTIFACT_DIR="$RUNNER_TEMP/nboard-release"
+          mkdir -p "$ARTIFACT_DIR"
+
+          for edition in full lite; do
+            echo "Building $edition edition"
+            ./gradlew -Pedition="$edition" clean assembleRelease --no-daemon
+            found_apk=false
+            for apk in app/build/outputs/apk/release/*.apk; do
+              [ -f "$apk" ] || continue
+              echo "Verifying: $apk"
+              output=$("$APKSIGNER" verify --print-certs "$apk")
+              echo "$output"
+              if ! echo "$output" | grep -qi "$EXPECTED_FPR"; then
+                echo "::error::APK fingerprint mismatch. Expected: $EXPECTED_FPR"
+                exit 1
+              fi
+              if ! echo "$output" | grep -q "CN=NBoard Plus"; then
+                echo "::error::APK certificate subject mismatch. Expected CN=NBoard Plus"
+                exit 1
+              fi
+              apk_name=$(basename "$apk")
+              abi=${apk_name#app-}
+              abi=${abi%-release.apk}
+              cp "$apk" "$ARTIFACT_DIR/NBoard-Plus-${edition}-${abi}.apk"
+              found_apk=true
+            done
+            if [ "$found_apk" != true ]; then
+              echo "::error::No release APKs found for the $edition edition"
+              exit 1
+            fi
+          done
+          echo "Both editions passed signature verification: $EXPECTED_FPR / CN=NBoard Plus"
 
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: NBoard-Plus-release
-          path: app/build/outputs/apk/release/*.apk
+          name: NBoard-Plus-v1.5.0
+          path: ${{ runner.temp }}/nboard-release/*.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -103,7 +119,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/release/*.apk
+          files: ${{ runner.temp }}/nboard-release/*.apk
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

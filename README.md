@@ -87,9 +87,12 @@ See [`FORK.md`](FORK.md) for the complete fork history, backport candidates, and
 
 Download the latest signed build from the **[Releases page](https://github.com/ilimon/NBoard/releases/latest)**.
 
-Current release assets typically include:
-- `app-arm64-v8a-release.apk` — modern 64-bit devices (recommended)
-- `app-armeabi-v7a-release.apk` — older 32-bit devices
+The v1.5.0 release includes Full and Lite editions, each available for:
+- `arm64-v8a` — modern 64-bit devices (recommended)
+- `armeabi-v7a` — older 32-bit devices
+
+Choose one edition and the APK matching your device architecture. Both editions
+use the same app ID, so they cannot be installed side by side.
 
 > **Important:** Release APKs now include **both v1 (JAR) and v2 (APK Signing Block) signatures**.  
 > Some file managers and installers only inspect v1 (`META-INF/`) signatures; the dual-signing fix ensures they report verified correctly.
@@ -118,26 +121,17 @@ Colon-formatted fingerprint:
 
 ---
 
-## APK Size & Build Variants
+## APK Size & Build Editions
 
-The current **full release** is roughly **25–27 MB** because it bundles the full native `borno-engine` payload, Compose UI, optional translation hooks, and multi-ABI/native assets in one artifact. By comparison:
+Both editions are built as per-ABI APKs. **Full** includes ML Kit and
+Bergamot translation support. **Lite** omits both optional translation engines
+and keeps online translation options. The editions share an application ID and
+version code; install only one at a time.
 
-- Upstream **Kiebord v0.3.7** is ~**9.12 MB** (single/lean baseline build).
-- Upstream **KieBoard+ v1.0.4** ships **full (~33 MB)** and **lite (~9.33 MB)** variants.
-
-### Why NBoard Plus is currently heavier than the lite target
-1. **Multiple native ABIs / universal packaging** — bundling `arm64-v8a` and `armeabi-v7a` (and/or x86_64) increases APK size.
-2. **Optional translation / ML components** — ML Kit / Bergamot model hooks add weight if included in the full build.
-3. **Resource shrinking previously disabled** — disabled in the v1.0.3 icon crash hotfix to prevent stripping adaptive/vector resources. It can be re-enabled safely with explicit keep rules.
-4. **R8 / minification** — verify `isMinifyEnabled = true` for release builds.
-
-### Target direction for lite builds
-- **ABI splits** — publish per-ABI APKs (`arm64-v8a` primary, `armeabi-v7a` legacy).
-- **Lite vs Full flavors** — exclude optional translation/ML models from `lite`.
-- **Resource shrinking + keep rules** — re-enable with `res/raw/keep.xml` for adaptive icon/vector drawables and JNI-referenced classes.
-- **Native stripping** — ensure Rust `--release` builds strip symbols (`strip = "symbols"`).
-
-Goal: bring the primary `arm64-v8a` lite build down to the **~9–10 MB** range while keeping the full build available for users who want optional translation packs.
+Build either edition from source with
+`./gradlew -Pedition=full assembleRelease` or
+`./gradlew -Pedition=lite assembleRelease`. The `medium` edition remains
+available for development builds.
 
 ---
 
